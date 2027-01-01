@@ -210,14 +210,11 @@ body.viewer #filters{visibility:hidden}
         <li>— <a href="#/s/zvd/0" data-series-link>ZVD</a> (10)</li>
         <li>— <a href="#/s/fudzh/0" data-series-link>Тёма — Фудж</a> (10)</li>
         <li>— <a href="#/s/tsvetok/0" data-series-link>Ван — цветок</a> (10)</li>
-        <li>— <a href="#/s/angelb/0" data-series-link>Ангел Б</a> (10)</li>
         <li>— <a href="#/s/helen2/0" data-series-link>Хелен — 2</a> (10)</li>
         <li>— <a href="#/s/evolya/0" data-series-link>Евеля</a> (10)</li>
         <li>— <a href="#/s/ksu/0" data-series-link>Ксю</a> (10)</li>
         <li>— <a href="#/s/kresc/0" data-series-link>Крещение — цвет</a> (10)</li>
         <li>— <a href="#/s/kosvik/0" data-series-link>Кос Вик</a> (10)</li>
-        <li>— <a href="#/s/karina/0" data-series-link>Карина — трип</a> (10)</li>
-        <li>— <a href="#/s/kamysh/0" data-series-link>Камыш</a> (10)</li>
         <li>— <a href="#/s/films/0" data-series-link>Фильмы</a> (15 видео)</li>
       </ul>
     </div>
@@ -306,8 +303,6 @@ const S = [
     {src:'shots/fudzh1.jpg'},{src:'shots/fudzh2.jpg'},{src:'shots/fudzh3.jpg'},{src:'shots/fudzh4.jpg'},{src:'shots/fudzh5.jpg'},{src:'shots/fudzh6.jpg'},{src:'shots/fudzh7.jpg'},{src:'shots/fudzh8.jpg'},{src:'shots/fudzh9.jpg'},{src:'shots/fudzh10.jpg'}]},
   {id:'tsvetok', title:'Ван — цветок', tag:'c', items:[
     {src:'shots/tsvetok1.jpg'},{src:'shots/tsvetok2.jpg'},{src:'shots/tsvetok3.jpg'},{src:'shots/tsvetok4.jpg'},{src:'shots/tsvetok5.jpg'},{src:'shots/tsvetok6.jpg'},{src:'shots/tsvetok7.jpg'},{src:'shots/tsvetok8.jpg'},{src:'shots/tsvetok9.jpg'},{src:'shots/tsvetok10.jpg'}]},
-  {id:'angelb', title:'Ангел Б', tag:'c', items:[
-    {src:'shots/angelb1.jpg'},{src:'shots/angelb2.jpg'},{src:'shots/angelb3.jpg'},{src:'shots/angelb4.jpg'},{src:'shots/angelb5.jpg'},{src:'shots/angelb6.jpg'},{src:'shots/angelb7.jpg'},{src:'shots/angelb8.jpg'},{src:'shots/angelb9.jpg'},{src:'shots/angelb10.jpg'}]},
   {id:'helen2', title:'Хелен — 2', tag:'c', items:[
     {src:'shots/helen21.jpg'},{src:'shots/helen22.jpg'},{src:'shots/helen23.jpg'},{src:'shots/helen24.jpg'},{src:'shots/helen25.jpg'},{src:'shots/helen26.jpg'},{src:'shots/helen27.jpg'},{src:'shots/helen28.jpg'},{src:'shots/helen29.jpg'},{src:'shots/helen210.jpg'}]},
   {id:'evolya', title:'Евеля', tag:'c', items:[
@@ -318,10 +313,6 @@ const S = [
     {src:'shots/kresc1.jpg'},{src:'shots/kresc2.jpg'},{src:'shots/kresc3.jpg'},{src:'shots/kresc4.jpg'},{src:'shots/kresc5.jpg'},{src:'shots/kresc6.jpg'},{src:'shots/kresc7.jpg'},{src:'shots/kresc8.jpg'},{src:'shots/kresc9.jpg'},{src:'shots/kresc10.jpg'}]},
   {id:'kosvik', title:'Кос Вик', tag:'c', items:[
     {src:'shots/kosvik1.jpg'},{src:'shots/kosvik2.jpg'},{src:'shots/kosvik3.jpg'},{src:'shots/kosvik4.jpg'},{src:'shots/kosvik5.jpg'},{src:'shots/kosvik6.jpg'},{src:'shots/kosvik7.jpg'},{src:'shots/kosvik8.jpg'},{src:'shots/kosvik9.jpg'},{src:'shots/kosvik10.jpg'}]},
-  {id:'karina', title:'Карина — трип', tag:'c', items:[
-    {src:'shots/karina1.jpg'},{src:'shots/karina2.jpg'},{src:'shots/karina3.jpg'},{src:'shots/karina4.jpg'},{src:'shots/karina5.jpg'},{src:'shots/karina6.jpg'},{src:'shots/karina7.jpg'},{src:'shots/karina8.jpg'},{src:'shots/karina9.jpg'},{src:'shots/karina10.jpg'}]},
-  {id:'kamysh', title:'Камыш', tag:'c', items:[
-    {src:'shots/kamysh1.jpg'},{src:'shots/kamysh2.jpg'},{src:'shots/kamysh3.jpg'},{src:'shots/kamysh4.jpg'},{src:'shots/kamysh5.jpg'},{src:'shots/kamysh6.jpg'},{src:'shots/kamysh7.jpg'},{src:'shots/kamysh8.jpg'},{src:'shots/kamysh9.jpg'},{src:'shots/kamysh10.jpg'}]},
   {id:'films', title:'Фильмы', tag:'v', items:Array.from({length:15},(_,i)=>({
     poster:'films/v'+String(i+1).padStart(2,'0')+'.jpg',
     video:'films/v'+String(i+1).padStart(2,'0')+'.mp4',
@@ -363,21 +354,9 @@ function makeThumb(si, ii, wcls){
 const homeView = document.getElementById('homeView');
 const ovView = document.getElementById('ovView');
 
-const NOTE = {tsvet:'4 кадра · цвет', father:'6 кадров · ч/б', santa:'5 кадров · ч/б', films:'15 клипов · видео',
-  otpusk:'6 кадров · ч/б', sofya:'5 кадров · цвет', elena:'5 кадров · ч/б', ivan:'11 кадров · цвет',
-  muzey:'11 кадров · ч/б', marafon:'4 кадра · цвет', ksenia:'5 кадров · цвет',
-  father2:'11 кадров · ч/б',
-zavod:'10 кадров · цвет', belaya:'10 кадров · цвет', progulka:'10 кадров · цвет', zazhig:'10 кадров · цвет', zvd:'10 кадров · цвет', fudzh:'10 кадров · цвет', tsvetok:'10 кадров · цвет', angelb:'10 кадров · цвет', helen2:'10 кадров · цвет', evolya:'10 кадров · цвет', ksu:'10 кадров · цвет', kresc:'10 кадров · цвет', kosvik:'10 кадров · цвет', karina:'10 кадров · цвет', kamysh:'10 кадров · цвет'};
-const COVER = {tsvet:'w25', father:'w22', santa:'w35', films:'w20',
-  otpusk:'w24', sofya:'w26', elena:'w22', ivan:'w28', muzey:'w24',
-  marafon:'w26', ksenia:'w22', father2:'w24',
-zavod:'w16', belaya:'w20', progulka:'w22', zazhig:'w25', zvd:'w16', fudzh:'w20', tsvetok:'w22', angelb:'w25', helen2:'w25', evolya:'w35', ksu:'w16', kresc:'w20', kosvik:'w22', karina:'w25', kamysh:'w25'};
-const COVER_IMG = {father:'shots/father4.jpg',
-  otpusk:'shots/otp4.jpg', sofya:'shots/sof4.jpg', elena:'shots/ele2.jpg',
-  ivan:'shots/iva4.jpg', muzey:'shots/muz9.jpg',
-  marafon:'shots/mar2.jpg', ksenia:'shots/kse1.jpg',
-  father2:'shots/ftm2.jpg',
-zavod:'shots/zavod5.jpg', belaya:'shots/belaya5.jpg', progulka:'shots/progulka5.jpg', zazhig:'shots/zazhig5.jpg', zvd:'shots/zvd5.jpg', fudzh:'shots/fudzh5.jpg', tsvetok:'shots/tsvetok5.jpg', angelb:'shots/angelb5.jpg', helen2:'shots/helen25.jpg', evolya:'shots/evolya5.jpg', ksu:'shots/ksu5.jpg', kresc:'shots/kresc5.jpg', kosvik:'shots/kosvik5.jpg', karina:'shots/karina5.jpg', kamysh:'shots/kamysh5.jpg'};
+const NOTE = {tsvet:'4 кадра · цвет', father:'6 кадров · ч/б', santa:'5 кадров · ч/б', otpusk:'6 кадров · ч/б', sofya:'5 кадров · цвет', elena:'5 кадров · ч/б', ivan:'11 кадров · цвет', muzey:'11 кадров · ч/б', marafon:'4 кадра · цвет', ksenia:'5 кадров · цвет', father2:'11 кадров · ч/б', zavod:'10 кадров · цвет', belaya:'10 кадров · цвет', progulka:'10 кадров · цвет', zazhig:'10 кадров · цвет', zvd:'10 кадров · цвет', fudzh:'10 кадров · цвет', tsvetok:'10 кадров · цвет', helen2:'10 кадров · цвет', evolya:'10 кадров · цвет', ksu:'10 кадров · цвет', kresc:'10 кадров · цвет', kosvik:'10 кадров · цвет', films:'15 клипов · видео'};
+const COVER = {tsvet:'w25', father:'w22', santa:'w35', otpusk:'w24', sofya:'w26', elena:'w22', ivan:'w28', muzey:'w24', marafon:'w26', ksenia:'w22', father2:'w24', zavod:'w16', belaya:'w20', progulka:'w22', zazhig:'w25', zvd:'w16', fudzh:'w20', tsvetok:'w22', helen2:'w25', evolya:'w35', ksu:'w16', kresc:'w20', kosvik:'w22', films:'w20'};
+const COVER_IMG = {tsvet:'shots/ilya1.jpg', father:'shots/father4.jpg', santa:'shots/santa1.jpg', otpusk:'shots/otp4.jpg', sofya:'shots/sof4.jpg', elena:'shots/ele2.jpg', ivan:'shots/iva4.jpg', muzey:'shots/muz9.jpg', marafon:'shots/mar2.jpg', ksenia:'shots/kse1.jpg', father2:'shots/ftm2.jpg', zavod:'shots/zavod5.jpg', belaya:'shots/belaya5.jpg', progulka:'shots/progulka5.jpg', zazhig:'shots/zazhig5.jpg', zvd:'shots/zvd5.jpg', fudzh:'shots/fudzh5.jpg', tsvetok:'shots/tsvetok5.jpg', helen2:'shots/helen25.jpg', evolya:'shots/evolya5.jpg', ksu:'shots/ksu5.jpg', kresc:'shots/kresc5.jpg', kosvik:'shots/kosvik5.jpg'};
 function buildHome(){
   const grid = document.createElement('div');
   grid.className = 'grid';
@@ -530,7 +509,7 @@ document.getElementById('closeViewer').addEventListener('click',()=>{ location.h
 document.getElementById('albBack').addEventListener('click',()=>{ location.hash = '#/'; });
 
 // background: vertical quadriptych of father's photos, parallax slower than page
-const FBG = ['shots/father1.jpg','shots/father2.jpg','shots/father3.jpg','shots/father4.jpg','shots/father5.jpg','shots/father6.jpg'];
+const FBG = ['shots/ilya1.jpg','shots/ilya2.jpg','shots/ilya3.jpg','shots/father1.jpg','shots/father2.jpg','shots/father3.jpg'];
 const BG_SETS = [[0,2,3,4],[1,2,4,5],[0,3,4,5]];
 const SPEED = 0.4; // доля скорости прокрутки страницы
 let bgSet = 0;

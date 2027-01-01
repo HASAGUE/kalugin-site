@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7f7">
+<title>Илья Калугин</title>
+<meta name="description" content="Илья Калугин — фотограф и художник. Цветные серии, чёрно-белые проекты, видео.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f7f7;--ink:#111;--cyan:#a8d8e0;--olive:#56613a;--flash:#ffb37e}
+*{box-sizing:border-box}
+html{font-size:14px}
+@media(min-width:1280px){html{font-size:14.5px}}
+@media(min-width:1600px){html{font-size:16px}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:300;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:0;padding:0;color:inherit;cursor:pointer}
+::selection{background:var(--cyan);color:#111}
+
+/* fixed chrome */
+.fixedwrap{position:fixed;z-index:20;mix-blend-mode:difference;color:#fff}
+body.viewer .name{display:none}
+body.viewer .corner{display:none}
+.bg{position:fixed;inset:0;z-index:0;background:#f7f7f7}
+.bgtrack{position:absolute;left:0;right:0;top:0;will-change:transform;backface-visibility:hidden;transform:translateZ(0)}
+.bgslot{height:100vh;margin-bottom:0;overflow:hidden;background:transparent;transform:translateZ(0);backface-visibility:hidden}
+.bgslot img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) invert(1) contrast(1.04);opacity:.82;transform:scale(1.01)}
+.bgslot:last-child{margin-bottom:0}
+.bg .veil{position:absolute;inset:0;background:rgba(247,247,247,.12);pointer-events:none}
+.bgctl{position:fixed;left:2.6rem;bottom:2.6rem;z-index:21;font-size:.85rem;color:#111;background:rgba(247,247,247,.85);padding:.35rem .65rem;border:1px solid rgba(0,0,0,.35);cursor:pointer}
+body.viewer .bgctl{display:none}
+body.viewer .bg .veil{background:rgba(247,247,247,.86)}
+body.viewer .bgslot img{opacity:.2}
+main{position:relative;z-index:2}
+.name{left:2.6rem;top:2.6rem}
+.name button,.corner button{display:block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1.2;font-size:1.05rem;color:#fff}
+.corner{right:2.6rem;bottom:2.6rem}
+body.viewer #filters{visibility:hidden}
+
+/* filter squares */
+.filters{position:static}
+.fbox{position:fixed;display:flex;align-items:center;gap:.45rem;z-index:20;mix-blend-mode:difference;color:#fff;cursor:pointer;font-size:.95rem;white-space:nowrap;transition:opacity .25s}
+.fbox .sq{width:1.35rem;height:1.35rem;border:1px solid #fff;display:flex;align-items:center;justify-content:center;line-height:1}
+.fbox .lbl{display:none;letter-spacing:.01em}
+.fbox:hover .lbl{display:inline}
+.fbox.off{opacity:.35}
+.fbox .sq i{font-style:normal;font-size:.82rem}
+#fb-c{left:15vw;top:26vh}
+#fb-b{left:50vw;top:84vh}
+#fb-v{left:84vw;top:26vh}
+
+/* views */
+.view{opacity:1;transition:opacity .28s ease}
+.view.fade{opacity:0}
+.hidden{display:none!important}
+
+/* home scatter */
+.grid{display:grid;grid-template-columns:1fr 1fr;padding:2rem 0 20vh}
+.cell{display:flex;padding:2.5rem 0;min-height:50vw;position:relative}
+@media(min-width:980px){.cell{padding:5rem 8rem}}
+.cell.just-end{justify-content:flex-end}.cell.just-start{justify-content:flex-start}.cell.just-center{justify-content:center}
+.cell.items-start{align-items:flex-start}.cell.items-center{align-items:center}.cell.items-end{align-items:flex-end}
+.thumb{position:relative;display:block;line-height:0;cursor:pointer;background:none}
+.thumb img{width:100%;height:auto;display:block}
+.w16{width:16vw}.w20{width:20vw}.w22{width:22vw}.w25{width:25vw}.w35{width:35vw}
+/* covers: inverted by default, return to natural tones on hover */
+.cell .thumb img,.cell .thumb .vwrap video{filter:invert(1) hue-rotate(180deg);transition:filter .55s ease}
+@media(hover:hover){
+  .cell .thumb:hover img,.cell .thumb:hover .vwrap video{filter:invert(0) hue-rotate(0deg);mix-blend-mode:normal}
+  .ovrow .thumb:hover img{mix-blend-mode:difference}
+}
+.cap{position:absolute;left:-1.35rem;top:50%;translate:0 -50%;writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;mix-blend-mode:difference;font-size:.95rem;line-height:1.2;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:none;z-index:3}
+.thumb:hover .cap{opacity:1}
+.acap{position:static;font-size:.86rem;line-height:1.35;margin-top:.6rem;color:#161616;text-shadow:0 1px 8px rgba(247,247,247,.95),0 0 3px rgba(247,247,247,.9)}
+.vwrap{position:relative}
+.vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}
+.vwrap.playing video{opacity:1}
+.vtag{position:absolute;right:.5rem;bottom:.5rem;z-index:2;font-size:.68rem;line-height:1;color:#fff;mix-blend-mode:difference;letter-spacing:.04em;opacity:.8}
+
+/* overview */
+.ovwrap{padding:3.5rem 10vw 18vh}
+.ovrow{display:flex;flex-wrap:wrap;gap:12px 12px;align-items:center;margin-bottom:34px;justify-content:center}
+.ovrow .thumb img{height:148px;width:auto}
+@media(min-width:1440px){.ovrow .thumb img{height:168px}}
+.ovrow .cap{left:-1.1rem;font-size:.85rem}
+.ovrow .thumb{width:auto}
+
+/* project viewer */
+.stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:5;padding:6vh 0}
+.stage .ph{max-width:66vw;max-height:80vh;width:auto;height:auto;object-fit:contain;transition:opacity .25s ease;cursor:pointer}
+.stage video{max-width:66vw;max-height:80vh;width:auto;height:auto;display:block;object-fit:contain;background:transparent}
+.stage .ph.fadeout{opacity:0}
+.zones{position:fixed;inset:0;z-index:6;display:flex;pointer-events:none}
+.zones div{flex:1;pointer-events:auto}
+.zones .zprev{flex:1.1}
+.zones .zmid{flex:1.6}
+.zones .znext{flex:1.1}
+.stitle{position:fixed;left:2.6rem;top:2.6rem;z-index:7;font-size:1.05rem;mix-blend-mode:difference;color:#fff}
+.stitle span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;line-height:1.2;color:#fff}
+.counter{position:fixed;left:2.6rem;bottom:2.6rem;z-index:7;font-size:1rem;color:#fff;mix-blend-mode:difference}
+.sclose{position:fixed;right:2.6rem;top:2.6rem;z-index:7;font-size:1.05rem;color:#fff;mix-blend-mode:difference}
+
+/* about panel */
+.panel{position:fixed;top:0;bottom:0;left:0;width:62%;background:var(--bg);z-index:25;padding:2.8rem 3rem 4rem;overflow:auto;transform:translateX(-101%);transition:transform .45s cubic-bezier(.2,.7,.2,1);box-shadow:30px 0 60px rgba(0,0,0,.06)}
+.panel.open{transform:translateX(0)}
+.panel p{margin:0 0 1.35rem;max-width:62ch}
+.panel .cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:1.5rem;max-width:64ch}
+.panel h4{font-weight:400;font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;margin:0 0 .7rem;color:var(--olive)}
+.panel ul{list-style:none;padding:0;margin:0}
+.panel li{margin:.18rem 0}
+.panel a{border-bottom:1px solid rgba(0,0,0,.25)}
+.panel a:hover{border-bottom-color:#000}
+.swatch{display:inline-block;width:.8em;height:.8em;vertical-align:middle;margin-right:.35em;border:1px solid rgba(0,0,0,.15)}
+.pclose{position:sticky;top:0;float:right;font-size:1.4rem;line-height:1;padding:.2rem .4rem}
+
+/* cursor */
+#cursor{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:100000;will-change:transform}
+#cursor.arr{width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:0;background:none}
+#cursor svg{display:none;width:100%;height:100%;stroke:#fff;stroke-width:1.5;fill:none;filter:drop-shadow(0 0 0 #fff)}
+#cursor.arr svg{display:block}
+#cursor.arr .flip{transform:rotate(180deg);transform-origin:center}
+@media(hover:none){
+  #cursor{display:none}
+  .cell .cap{position:static;writing-mode:horizontal-tb;transform:none;translate:none;color:#3c3c3c;mix-blend-mode:normal;display:block;font-size:.8rem;line-height:1.3;margin-top:.5rem;opacity:1}
+  .ovrow .cap{display:none}
+}
+@media (orientation:portrait) and (max-width:640px){
+  html{font-size:14px}
+  .name{left:1.6rem;top:1.6rem;font-size:.95rem}
+  .corner{right:1.6rem;bottom:1.6rem;font-size:.95rem}
+  .grid{grid-template-columns:1fr;padding-top:5rem}
+  .cell{min-height:0;padding:3rem 1.6rem;align-items:center}
+  .cell.just-end{justify-content:flex-end}.cell.just-start{justify-content:flex-start}.cell.just-center{justify-content:center}
+  .w16,.w20{width:52vw}.w22,.w25{width:66vw}.w35{width:80vw}
+  .filters{position:fixed;left:1.4rem;bottom:1.4rem;z-index:30;display:flex;gap:14px}
+  .fbox{position:static;mix-blend-mode:normal;color:#111;background:transparent;padding:0;border:0}
+  .fbox .sq{border-color:#111;width:1.6rem;height:1.6rem;background:rgba(247,247,247,.92)}
+  .fbox .lbl{display:none}
+  .fbox.off{opacity:.35}
+  .ovwrap{padding:5rem 1.2rem 10rem}
+  .ovrow{justify-content:flex-start;gap:8px;margin-bottom:26px}
+  .ovrow .thumb img{height:96px}
+  .stage .ph,.stage video{max-width:88vw;max-height:76vh}
+  .stitle{left:1.6rem;top:1.6rem;font-size:.95rem}
+  .counter{left:1.6rem;bottom:1.6rem}
+  .sclose{right:1.6rem;top:1.6rem}
+  #albBack{right:1.6rem;bottom:1.6rem}
+  .panel{width:100%;padding:1.6rem 1.4rem 4rem}
+  .panel .cols{grid-template-columns:1fr}
+  body.viewer .filters,body.viewer .corner{display:none}
+  .bgctl{left:auto;right:1.6rem;bottom:auto;top:4.4rem;font-size:.78rem}
+}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"><div class="bgtrack" id="bgTrack"></div><div class="veil"></div></div>
+<button class="bgctl" id="bgBtn" aria-label="сменить набор кадров фона">фон · квадриптих 1/3</button>
+
+<!-- fixed chrome -->
+<div class="fixedwrap name"><button id="nameBtn" aria-label="о себе">Илья Калугин</button></div>
+<div class="fixedwrap corner"><button id="modeBtn">Обзор</button></div>
+<div class="filters" id="filters">
+  <div class="fbox" id="fb-c" data-tag="c" role="button" tabindex="0" aria-label="фильтр: цвет"><span class="sq"><i>Ц</i></span><span class="lbl">Цвет</span></div>
+  <div class="fbox" id="fb-b" data-tag="b" role="button" tabindex="0" aria-label="фильтр: чёрно-белое"><span class="sq"><i>Ч</i></span><span class="lbl">Ч/б</span></div>
+  <div class="fbox" id="fb-v" data-tag="v" role="button" tabindex="0" aria-label="фильтр: видео"><span class="sq"><i>В</i></span><span class="lbl">Видео</span></div>
+</div>
+
+<!-- about panel -->
+<div class="panel" id="panel" aria-hidden="true">
+  <button class="pclose" id="panelClose" aria-label="закрыть">×</button>
+  <div class="cols" style="margin-top:0">
+    <div>
+      <p>Илья Калугин — фотограф и художник. Работает с цветом как с самостоятельным материалом: глубокий «синий час», жёсткая вспышка, холодный циан против тёплой кожи. В чёрно-белом — тихие домашние и абсурдные сюжеты: отец у зеркала с бритвой, Дед Мороз в тренажёрном зале.</p>
+      <p>Снимает личные серии и видео, собирает проекты вокруг тактильности, случайности и странного света.</p>
+    </div>
+    <div>
+      <p style="margin-bottom:.4rem">Контакты:</p>
+      <p><a href="https://www.instagram.com/ph.kalugin" target="_blank" rel="noopener">Instagram — @ph.kalugin</a><br>
+      <a href="https://t.me/hasague" target="_blank" rel="noopener">Telegram — @hasague</a></p>
+      <p style="margin-bottom:.4rem;margin-top:1.2rem">Палитра:</p>
+      <p>
+        <span class="swatch" style="background:#a8d8e0"></span>ледяной циан · #A8D8E0<br>
+        <span class="swatch" style="background:#56613a"></span>болотный оливковый · #56613A<br>
+        <span class="swatch" style="background:#ffb37e"></span>вспышка · #FFB37E
+      </p>
+    </div>
+  </div>
+  <div class="cols">
+    <div>
+      <h4>Серии</h4>
+      <ul>
+        <li>— <a href="#/s/tsvet/0" data-series-link>Синий час</a> (4)</li>
+        <li>— <a href="#/s/father/0" data-series-link>Отец</a> (6)</li>
+        <li>— <a href="#/s/santa/0" data-series-link>Дед Мороз в зале</a> (5)</li>
+        <li>— <a href="#/s/otpusk/0" data-series-link>Отпуск</a> (6)</li>
+        <li>— <a href="#/s/sofya/0" data-series-link>Софья</a> (5)</li>
+        <li>— <a href="#/s/elena/0" data-series-link>Елена</a> (5)</li>
+        <li>— <a href="#/s/ivan/0" data-series-link>Иван</a> (11)</li>
+        <li>— <a href="#/s/muzey/0" data-series-link>Музей</a> (11)</li>
+        <li>— <a href="#/s/marafon/0" data-series-link>Марафон</a> (4)</li>
+        <li>— <a href="#/s/ksenia/0" data-series-link>Ксения</a> (5)</li>
+        <li>— <a href="#/s/father2/0" data-series-link>Отец у зеркала</a> (11)</li>
+        <li>— <a href="#/s/zavod/0" data-series-link>Завод</a> (10)</li>
+        <li>— <a href="#/s/belaya/0" data-series-link>Белая</a> (10)</li>
+        <li>— <a href="#/s/progulka/0" data-series-link>Ася, Тим и Ник — прогулка</a> (10)</li>
+        <li>— <a href="#/s/zazhig/0" data-series-link>Аня — зажигалка</a> (10)</li>
+        <li>— <a href="#/s/zvd/0" data-series-link>ZVD</a> (10)</li>
+        <li>— <a href="#/s/fudzh/0" data-series-link>Тёма — Фудж</a> (10)</li>
+        <li>— <a href="#/s/tsvetok/0" data-series-link>Ван — цветок</a> (10)</li>
+        <li>— <a href="#/s/angelb/0" data-series-link>Ангел Б</a> (10)</li>
+        <li>— <a href="#/s/helen2/0" data-series-link>Хелен — 2</a> (10)</li>
+        <li>— <a href="#/s/evolya/0" data-series-link>Евеля</a> (10)</li>
+        <li>— <a href="#/s/ksu/0" data-series-link>Ксю</a> (10)</li>
+        <li>— <a href="#/s/kresc/0" data-series-link>Крещение — цвет</a> (10)</li>
+        <li>— <a href="#/s/kosvik/0" data-series-link>Кос Вик</a> (10)</li>
+        <li>— <a href="#/s/karina/0" data-series-link>Карина — трип</a> (10)</li>
+        <li>— <a href="#/s/kamysh/0" data-series-link>Камыш</a> (10)</li>
+        <li>— <a href="#/s/films/0" data-series-link>Фильмы</a> (15 видео)</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Формат</h4>
+      <ul>
+        <li>Цветная фотография</li>
+        <li>Чёрно-белая фотография</li>
+        <li>Видео / короткий метраж</li>
+        <li>Редакционная и коммерческая съёмка — по запросу</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- views -->
+<main id="homeView" class="view"></main>
+<main id="ovView" class="view hidden"></main>
+<div id="viewer" class="hidden">
+  <div class="stage" id="stage"></div>
+  <div class="zones">
+    <div class="zprev" data-dir="-1"></div>
+    <div class="zmid" id="zmid"></div>
+    <div class="znext" data-dir="1"></div>
+  </div>
+  <div class="stitle"><span id="stitleTxt"></span></div>
+  <div class="counter" id="counter"></div>
+  <button class="sclose" id="closeViewer" aria-label="закрыть">×</button>
+  <button class="albback" id="albBack" style="position:fixed;right:2.6rem;bottom:2.6rem;z-index:7;font-size:.95rem;color:#fff;mix-blend-mode:difference">Альбомы</button>
+</div>
+
+<div id="cursor" aria-hidden="true">
+  <svg viewBox="0 0 24 24"><path d="M4 12h15M11 6l-7 6 7 6"/></svg>
+</div>
+
+<script>
+const S = [
+  {id:'tsvet', title:'Синий час', tag:'c', items:[
+    {src:'shots/ilya1.jpg'},{src:'shots/ilya2.jpg'},{src:'shots/ilya3.jpg'},{src:'shots/ilya4.jpg'}]},
+  {id:'father', title:'Отец', tag:'b', items:[
+    {src:'shots/father1.jpg'},{src:'shots/father2.jpg'},{src:'shots/father3.jpg'},
+    {src:'shots/father4.jpg'},{src:'shots/father5.jpg'},{src:'shots/father6.jpg'}]},
+  {id:'santa', title:'Дед Мороз в зале', tag:'b', items:[
+    {src:'shots/santa1.jpg'},{src:'shots/santa2.jpg'},{src:'shots/santa3.jpg'},
+    {src:'shots/santa4.jpg'},{src:'shots/santa5.jpg'}]},
+  {id:'otpusk', title:'Отпуск', tag:'b', items:[
+    {src:'shots/otp1.jpg'},{src:'shots/otp2.jpg'},{src:'shots/otp3.jpg'},
+    {src:'shots/otp4.jpg'},{src:'shots/otp5.jpg'},{src:'shots/otp6.jpg'}]},
+  {id:'sofya', title:'Софья', tag:'c', items:[
+    {src:'shots/sof1.jpg'},{src:'shots/sof2.jpg'},{src:'shots/sof3.jpg'},
+    {src:'shots/sof4.jpg'},{src:'shots/sof5.jpg'}]},
+  {id:'elena', title:'Елена', tag:'b', items:[
+    {src:'shots/ele1.jpg'},{src:'shots/ele2.jpg'},{src:'shots/ele3.jpg'},
+    {src:'shots/ele4.jpg'},{src:'shots/ele5.jpg'}]},
+  {id:'ivan', title:'Иван', tag:'c', items:[
+    {src:'shots/iva1.jpg'},{src:'shots/iva2.jpg'},{src:'shots/iva3.jpg'},
+    {src:'shots/iva4.jpg'},{src:'shots/iva5.jpg'},{src:'shots/iva6.jpg'},
+    {src:'shots/iva7.jpg'},{src:'shots/iva8.jpg'},{src:'shots/iva9.jpg'},
+    {src:'shots/iva10.jpg'},{src:'shots/iva11.jpg'}]},
+  {id:'muzey', title:'Музей', tag:'b', items:[
+    {src:'shots/muz1.jpg'},{src:'shots/muz2.jpg'},{src:'shots/muz3.jpg'},
+    {src:'shots/muz4.jpg'},{src:'shots/muz5.jpg'},{src:'shots/muz6.jpg'},
+    {src:'shots/muz7.jpg'},{src:'shots/muz8.jpg'},{src:'shots/muz9.jpg'},
+    {src:'shots/muz10.jpg'},{src:'shots/muz11.jpg'}]},
+  {id:'marafon', title:'Марафон', tag:'c', items:[
+    {src:'shots/mar1.jpg'},{src:'shots/mar2.jpg'},{src:'shots/mar3.jpg'},{src:'shots/mar4.jpg'}]},
+  {id:'ksenia', title:'Ксения', tag:'c', items:[
+    {src:'shots/kse1.jpg'},{src:'shots/kse2.jpg'},{src:'shots/kse3.jpg'},
+    {src:'shots/kse4.jpg'},{src:'shots/kse5.jpg'}]},
+  {id:'father2', title:'Отец у зеркала', tag:'b', items:[
+    {src:'shots/ftm1.jpg'},{src:'shots/ftm2.jpg'},{src:'shots/ftm3.jpg'},
+    {src:'shots/ftm4.jpg'},{src:'shots/ftm5.jpg'},{src:'shots/ftm6.jpg'},
+    {src:'shots/ftm7.jpg'},{src:'shots/ftm8.jpg'},{src:'shots/ftm9.jpg'},
+    {src:'shots/ftm10.jpg'},{src:'shots/ftm11.jpg'}]},
+  {id:'zavod', title:'Завод', tag:'c', items:[
+    {src:'shots/zavod1.jpg'},{src:'shots/zavod2.jpg'},{src:'shots/zavod3.jpg'},{src:'shots/zavod4.jpg'},{src:'shots/zavod5.jpg'},{src:'shots/zavod6.jpg'},{src:'shots/zavod7.jpg'},{src:'shots/zavod8.jpg'},{src:'shots/zavod9.jpg'},{src:'shots/zavod10.jpg'}]},
+  {id:'belaya', title:'Белая', tag:'c', items:[
+    {src:'shots/belaya1.jpg'},{src:'shots/belaya2.jpg'},{src:'shots/belaya3.jpg'},{src:'shots/belaya4.jpg'},{src:'shots/belaya5.jpg'},{src:'shots/belaya6.jpg'},{src:'shots/belaya7.jpg'},{src:'shots/belaya8.jpg'},{src:'shots/belaya9.jpg'},{src:'shots/belaya10.jpg'}]},
+  {id:'progulka', title:'Ася, Тим и Ник — прогулка', tag:'c', items:[
+    {src:'shots/progulka1.jpg'},{src:'shots/progulka2.jpg'},{src:'shots/progulka3.jpg'},{src:'shots/progulka4.jpg'},{src:'shots/progulka5.jpg'},{src:'shots/progulka6.jpg'},{src:'shots/progulka7.jpg'},{src:'shots/progulka8.jpg'},{src:'shots/progulka9.jpg'},{src:'shots/progulka10.jpg'}]},
+  {id:'zazhig', title:'Аня — зажигалка', tag:'c', items:[
+    {src:'shots/zazhig1.jpg'},{src:'shots/zazhig2.jpg'},{src:'shots/zazhig3.jpg'},{src:'shots/zazhig4.jpg'},{src:'shots/zazhig5.jpg'},{src:'shots/zazhig6.jpg'},{src:'shots/zazhig7.jpg'},{src:'shots/zazhig8.jpg'},{src:'shots/zazhig9.jpg'},{src:'shots/zazhig10.jpg'}]},
+  {id:'zvd', title:'ZVD', tag:'c', items:[
+    {src:'shots/zvd1.jpg'},{src:'shots/zvd2.jpg'},{src:'shots/zvd3.jpg'},{src:'shots/zvd4.jpg'},{src:'shots/zvd5.jpg'},{src:'shots/zvd6.jpg'},{src:'shots/zvd7.jpg'},{src:'shots/zvd8.jpg'},{src:'shots/zvd9.jpg'},{src:'shots/zvd10.jpg'}]},
+  {id:'fudzh', title:'Тёма — Фудж', tag:'c', items:[
+    {src:'shots/fudzh1.jpg'},{src:'shots/fudzh2.jpg'},{src:'shots/fudzh3.jpg'},{src:'shots/fudzh4.jpg'},{src:'shots/fudzh5.jpg'},{src:'shots/fudzh6.jpg'},{src:'shots/fudzh7.jpg'},{src:'shots/fudzh8.jpg'},{src:'shots/fudzh9.jpg'},{src:'shots/fudzh10.jpg'}]},
+  {id:'tsvetok', title:'Ван — цветок', tag:'c', items:[
+    {src:'shots/tsvetok1.jpg'},{src:'shots/tsvetok2.jpg'},{src:'shots/tsvetok3.jpg'},{src:'shots/tsvetok4.jpg'},{src:'shots/tsvetok5.jpg'},{src:'shots/tsvetok6.jpg'},{src:'shots/tsvetok7.jpg'},{src:'shots/tsvetok8.jpg'},{src:'shots/tsvetok9.jpg'},{src:'shots/tsvetok10.jpg'}]},
+  {id:'angelb', title:'Ангел Б', tag:'c', items:[
+    {src:'shots/angelb1.jpg'},{src:'shots/angelb2.jpg'},{src:'shots/angelb3.jpg'},{src:'shots/angelb4.jpg'},{src:'shots/angelb5.jpg'},{src:'shots/angelb6.jpg'},{src:'shots/angelb7.jpg'},{src:'shots/angelb8.jpg'},{src:'shots/angelb9.jpg'},{src:'shots/angelb10.jpg'}]},
+  {id:'helen2', title:'Хелен — 2', tag:'c', items:[
+    {src:'shots/helen21.jpg'},{src:'shots/helen22.jpg'},{src:'shots/helen23.jpg'},{src:'shots/helen24.jpg'},{src:'shots/helen25.jpg'},{src:'shots/helen26.jpg'},{src:'shots/helen27.jpg'},{src:'shots/helen28.jpg'},{src:'shots/helen29.jpg'},{src:'shots/helen210.jpg'}]},
+  {id:'evolya', title:'Евеля', tag:'c', items:[
+    {src:'shots/evolya1.jpg'},{src:'shots/evolya2.jpg'},{src:'shots/evolya3.jpg'},{src:'shots/evolya4.jpg'},{src:'shots/evolya5.jpg'},{src:'shots/evolya6.jpg'},{src:'shots/evolya7.jpg'},{src:'shots/evolya8.jpg'},{src:'shots/evolya9.jpg'},{src:'shots/evolya10.jpg'}]},
+  {id:'ksu', title:'Ксю', tag:'c', items:[
+    {src:'shots/ksu1.jpg'},{src:'shots/ksu2.jpg'},{src:'shots/ksu3.jpg'},{src:'shots/ksu4.jpg'},{src:'shots/ksu5.jpg'},{src:'shots/ksu6.jpg'},{src:'shots/ksu7.jpg'},{src:'shots/ksu8.jpg'},{src:'shots/ksu9.jpg'},{src:'shots/ksu10.jpg'}]},
+  {id:'kresc', title:'Крещение — цвет', tag:'c', items:[
+    {src:'shots/kresc1.jpg'},{src:'shots/kresc2.jpg'},{src:'shots/kresc3.jpg'},{src:'shots/kresc4.jpg'},{src:'shots/kresc5.jpg'},{src:'shots/kresc6.jpg'},{src:'shots/kresc7.jpg'},{src:'shots/kresc8.jpg'},{src:'shots/kresc9.jpg'},{src:'shots/kresc10.jpg'}]},
+  {id:'kosvik', title:'Кос Вик', tag:'c', items:[
+    {src:'shots/kosvik1.jpg'},{src:'shots/kosvik2.jpg'},{src:'shots/kosvik3.jpg'},{src:'shots/kosvik4.jpg'},{src:'shots/kosvik5.jpg'},{src:'shots/kosvik6.jpg'},{src:'shots/kosvik7.jpg'},{src:'shots/kosvik8.jpg'},{src:'shots/kosvik9.jpg'},{src:'shots/kosvik10.jpg'}]},
+  {id:'karina', title:'Карина — трип', tag:'c', items:[
+    {src:'shots/karina1.jpg'},{src:'shots/karina2.jpg'},{src:'shots/karina3.jpg'},{src:'shots/karina4.jpg'},{src:'shots/karina5.jpg'},{src:'shots/karina6.jpg'},{src:'shots/karina7.jpg'},{src:'shots/karina8.jpg'},{src:'shots/karina9.jpg'},{src:'shots/karina10.jpg'}]},
+  {id:'kamysh', title:'Камыш', tag:'c', items:[
+    {src:'shots/kamysh1.jpg'},{src:'shots/kamysh2.jpg'},{src:'shots/kamysh3.jpg'},{src:'shots/kamysh4.jpg'},{src:'shots/kamysh5.jpg'},{src:'shots/kamysh6.jpg'},{src:'shots/kamysh7.jpg'},{src:'shots/kamysh8.jpg'},{src:'shots/kamysh9.jpg'},{src:'shots/kamysh10.jpg'}]},
+  {id:'films', title:'Фильмы', tag:'v', items:Array.from({length:15},(_,i)=>({
+    poster:'films/v'+String(i+1).padStart(2,'0')+'.jpg',
+    video:'films/v'+String(i+1).padStart(2,'0')+'.mp4',
+    label:'Фильм '+String(i+1).padStart(2,'0')
+  }))}
+];
+const byId = Object.fromEntries(S.map(s=>[s.id,s]));
+const seriesOf = (si,ii)=>({s:S[si], i:ii, it:S[si].items[ii]});
+
+// ---------- album preload: при открытии альбома грузим все кадры сразу ----------
+const preloadedSets = {};
+function preloadSeries(s){
+  if(!s || preloadedSets[s.id]) return;
+  preloadedSets[s.id] = true;
+  s.items.forEach(it=>{
+    const im = new Image();
+    im.decoding = 'async';
+    im.src = it.video ? it.poster : it.src;
+  });
+}
+
+// ---------- thumb factories ----------
+function makeThumb(si, ii, wcls){
+  const {s, it} = seriesOf(si,ii);
+  const a = document.createElement('a');
+  a.className = 'thumb ' + wcls;
+  a.href = '#/s/' + s.id + '/' + ii;
+  a.dataset.series = s.id; a.dataset.idx = ii; a.dataset.tag = s.tag;
+  const capText = s.tag==='v' ? s.title + ' — ' + it.label : s.title;
+  if(it.video){
+    a.innerHTML = `<div class="vwrap"><img src="${it.poster}" alt="${capText}" loading="lazy" decoding="async"><video muted loop playsinline preload="none" data-src="${it.video}"></video></div><span class="vtag">${String(ii+1).padStart(2,'0')}</span><div class="cap">${capText}</div>`;
+  } else {
+    a.innerHTML = `<img src="${it.src}" alt="${capText}" loading="lazy" decoding="async"><div class="cap">${capText}</div>`;
+  }
+  return a;
+}
+
+// ---------- home scatter ----------
+const homeView = document.getElementById('homeView');
+const ovView = document.getElementById('ovView');
+
+const NOTE = {tsvet:'4 кадра · цвет', father:'6 кадров · ч/б', santa:'5 кадров · ч/б', films:'15 клипов · видео',
+  otpusk:'6 кадров · ч/б', sofya:'5 кадров · цвет', elena:'5 кадров · ч/б', ivan:'11 кадров · цвет',
+  muzey:'11 кадров · ч/б', marafon:'4 кадра · цвет', ksenia:'5 кадров · цвет',
+  father2:'11 кадров · ч/б',
+zavod:'10 кадров · цвет', belaya:'10 кадров · цвет', progulka:'10 кадров · цвет', zazhig:'10 кадров · цвет', zvd:'10 кадров · цвет', fudzh:'10 кадров · цвет', tsvetok:'10 кадров · цвет', angelb:'10 кадров · цвет', helen2:'10 кадров · цвет', evolya:'10 кадров · цвет', ksu:'10 кадров · цвет', kresc:'10 кадров · цвет', kosvik:'10 кадров · цвет', karina:'10 кадров · цвет', kamysh:'10 кадров · цвет'};
+const COVER = {tsvet:'w25', father:'w22', santa:'w35', films:'w20',
+  otpusk:'w24', sofya:'w26', elena:'w22', ivan:'w28', muzey:'w24',
+  marafon:'w26', ksenia:'w22', father2:'w24',
+zavod:'w16', belaya:'w20', progulka:'w22', zazhig:'w25', zvd:'w16', fudzh:'w20', tsvetok:'w22', angelb:'w25', helen2:'w25', evolya:'w35', ksu:'w16', kresc:'w20', kosvik:'w22', karina:'w25', kamysh:'w25'};
+const COVER_IMG = {father:'shots/father4.jpg',
+  otpusk:'shots/otp4.jpg', sofya:'shots/sof4.jpg', elena:'shots/ele2.jpg',
+  ivan:'shots/iva4.jpg', muzey:'shots/muz9.jpg',
+  marafon:'shots/mar2.jpg', ksenia:'shots/kse1.jpg',
+  father2:'shots/ftm2.jpg',
+zavod:'shots/zavod5.jpg', belaya:'shots/belaya5.jpg', progulka:'shots/progulka5.jpg', zazhig:'shots/zazhig5.jpg', zvd:'shots/zvd5.jpg', fudzh:'shots/fudzh5.jpg', tsvetok:'shots/tsvetok5.jpg', angelb:'shots/angelb5.jpg', helen2:'shots/helen25.jpg', evolya:'shots/evolya5.jpg', ksu:'shots/ksu5.jpg', kresc:'shots/kresc5.jpg', kosvik:'shots/kosvik5.jpg', karina:'shots/karina5.jpg', kamysh:'shots/kamysh5.jpg'};
+function buildHome(){
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  const cells = ['just-end items-center','just-start items-start','just-start items-center','just-end items-center'];
+  S.forEach((s,si)=>{
+    const cell = document.createElement('div');
+    cell.className = 'cell ' + cells[si % cells.length];
+    cell.dataset.tag = s.tag;
+    const a = document.createElement('a');
+    a.className = 'thumb ' + COVER[s.id];
+    a.href = '#/s/' + s.id + '/0';
+    a.dataset.tag = s.tag;
+    const coverSrc = s.tag==='v' ? s.items[0].poster : (COVER_IMG[s.id] || s.items[0].src);
+    const capText = s.title + ' — ' + NOTE[s.id];
+    if(s.tag==='v'){
+      a.innerHTML = `<div class="vwrap"><img src="${coverSrc}" alt="${s.title}" loading="eager"><video muted loop playsinline preload="none" data-src="${s.items[0].video}"></video></div><span class="vtag">альбом · ${s.items.length}</span><div class="acap">${capText}<br><span style="opacity:.6">открыть альбом</span></div>`;
+    } else {
+      a.innerHTML = `<img src="${coverSrc}" alt="${s.title}" loading="eager"><div class="acap">${capText}<br><span style="opacity:.6">открыть альбом</span></div>`;
+    }
+    cell.appendChild(a);
+    grid.appendChild(cell);
+  });
+  homeView.innerHTML = '';
+  homeView.appendChild(grid);
+}
+
+// ---------- overview ----------
+function buildOverview(){
+  ovView.innerHTML = '';
+  const wrap = document.createElement('div');
+  wrap.className = 'ovwrap';
+  S.forEach((s,si)=>{
+    const row = document.createElement('div');
+    row.className = 'ovrow';
+    row.dataset.tag = s.tag;
+    s.items.forEach((it,ii)=>row.appendChild(makeThumb(si, ii, '')));
+    wrap.appendChild(row);
+  });
+  ovView.innerHTML = '';
+  ovView.appendChild(wrap);
+}
+
+// ---------- filters ----------
+const active = {c:true, b:true, v:true};
+let interacted = false;
+function applyFilters(){
+  document.querySelectorAll('.fbox').forEach(b=>{
+    const t = b.dataset.tag;
+    b.classList.toggle('off', !active[t]);
+    const lbl = b.querySelector('.lbl');
+    lbl.style.display = (interacted && active[t]) ? 'inline' : '';
+  });
+  document.querySelectorAll('.cell').forEach(c=>c.classList.toggle('hidden', !active[c.dataset.tag]));
+  document.querySelectorAll('.ovrow').forEach(r=>r.classList.toggle('hidden', !active[r.dataset.tag]));
+}
+document.querySelectorAll('.fbox').forEach(b=>{
+  const toggle = ()=>{
+    const t = b.dataset.tag;
+    active[t] = !active[t];
+    // never allow all off — keep at least one active like a gallery must show work
+    if(!active.c && !active.b && !active.v){ active[t] = true; return; }
+    interacted = true;
+    applyFilters();
+  };
+  b.addEventListener('click', toggle);
+  b.addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }});
+});
+
+// ---------- video thumbs ----------
+function bindVideoThumbs(root){
+  root.querySelectorAll('.thumb .vwrap').forEach(w=>{
+    const v = w.querySelector('video');
+    const a = w.closest('.thumb');
+    let hover = false, vis = false;
+    const sync = ()=>{
+      const should = (hover && isFineHover()) || (isTouch() && vis);
+      if(should && !document.body.classList.contains('viewer')){
+        if(!v.src) v.src = v.dataset.src;
+        v.play().catch(()=>{});
+        w.classList.add('playing');
+      } else {
+        v.pause();
+        w.classList.remove('playing');
+      }
+    };
+    a.addEventListener('mouseenter', ()=>{ hover = true; sync(); });
+    a.addEventListener('mouseleave', ()=>{ hover = false; sync(); });
+    if(isTouch() && 'IntersectionObserver' in window){
+      const io = new IntersectionObserver(es=>es.forEach(e=>{ vis = e.intersectionRatio > .6; sync(); }),{threshold:[0,.6]});
+      io.observe(a);
+    }
+  });
+}
+function isTouch(){ return window.matchMedia('(hover: none)').matches; }
+function isFineHover(){ return window.matchMedia('(hover: hover)').matches; }
+
+// ---------- project viewer ----------
+let curS = null, curI = 0, lastRoute = '#/';
+const stage = document.getElementById('stage');
+
+function openSeries(sid, idx){
+  const s = byId[sid] || S[0];
+  curS = s;
+  curI = Math.max(0, Math.min(s.items.length-1, idx));
+  preloadSeries(s);
+  renderSlide(false);
+  history.replaceState(null,'','#/s/' + s.id + '/' + curI);
+  updateHashFlags();
+}
+function renderSlide(anim){
+  const s = curS, it = s.items[curI];
+  const paint = ()=>{
+    stage.innerHTML = '';
+    document.getElementById('stitleTxt').textContent = s.title;
+    document.getElementById('counter').textContent = (curI+1) + ' / ' + s.items.length;
+    if(it.video){
+      const v = document.createElement('video');
+      v.src = it.video; v.poster = it.poster; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+      v.style.pointerEvents = 'none';
+      stage.appendChild(v);
+      v.play().catch(()=>{});
+    } else {
+      const im = document.createElement('img');
+      im.className = 'ph'; im.src = it.src; im.alt = s.title;
+      stage.appendChild(im);
+    }
+  };
+  const old = stage.firstElementChild;
+  if(anim && old){
+    old.style.transition = 'opacity .18s ease';
+    old.style.opacity = '0';
+    setTimeout(paint, 180);
+  } else paint();
+}
+function step(d){
+  const n = curS.items.length;
+  curI = (curI + d + n) % n;
+  renderSlide(true);
+  history.replaceState(null,'','#/s/' + curS.id + '/' + curI);
+}
+document.querySelectorAll('.zones [data-dir]').forEach(z=>z.addEventListener('click',()=>step(+z.dataset.dir)));
+document.getElementById('zmid').addEventListener('click',()=>{
+  if(!curS) return;
+  if(curS.items[curI].video){
+    const v = stage.querySelector('video');
+    if(v){ if(v.paused){ v.play(); } else v.pause(); }
+  } else step(1);
+});
+document.getElementById('closeViewer').addEventListener('click',()=>{ location.hash = lastRoute || '#/'; });
+document.getElementById('albBack').addEventListener('click',()=>{ location.hash = '#/'; });
+
+// background: vertical quadriptych of father's photos, parallax slower than page
+const FBG = ['shots/father1.jpg','shots/father2.jpg','shots/father3.jpg','shots/father4.jpg','shots/father5.jpg','shots/father6.jpg'];
+const BG_SETS = [[0,2,3,4],[1,2,4,5],[0,3,4,5]];
+const SPEED = 0.4; // доля скорости прокрутки страницы
+let bgSet = 0;
+const track = document.getElementById('bgTrack');
+function buildBgQuad(i){
+  track.style.opacity = '0';
+  track.style.transition = 'opacity .45s ease';
+  setTimeout(()=>{
+    track.innerHTML = BG_SETS[i].map(idx=>'<div class="bgslot"><img src="'+FBG[idx]+'" alt=""></div>').join('');
+    track.style.opacity = '1';
+  },220);
+}
+let curScroll = window.scrollY || 0, rafId = null;
+const LERP = 0.2;
+function applyBg(y){
+  track.style.transform = 'translate3d(0,' + (-y * SPEED).toFixed(2) + 'px,0)';
+}
+function tick(){
+  const target = window.scrollY || window.pageYOffset || 0;
+  curScroll += (target - curScroll) * LERP;
+  if(Math.abs(target - curScroll) < 0.05){
+    curScroll = target; applyBg(curScroll); rafId = null; return;
+  }
+  applyBg(curScroll);
+  rafId = requestAnimationFrame(tick);
+}
+function onScroll(){
+  if(rafId === null) rafId = requestAnimationFrame(tick);
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+window.addEventListener('resize', ()=>{
+  curScroll = window.scrollY || 0; applyBg(curScroll);
+}, {passive:true});
+buildBgQuad(0); track.style.opacity = '1'; applyBg(curScroll);
+document.getElementById('bgBtn').addEventListener('click',()=>{
+  bgSet = (bgSet+1) % BG_SETS.length;
+  buildBgQuad(bgSet);
+  document.getElementById('bgBtn').textContent = 'фон · квадриптих ' + (bgSet+1) + '/' + BG_SETS.length;
+});
+
+// ---------- routing ----------
+function updateHashFlags(){
+  document.body.classList.toggle('viewer', !document.getElementById('viewer').classList.contains('hidden'));
+}
+let prevViewHash = '#/';
+function route(){
+  const h = location.hash || '#/';
+  const sv = h.match(/^#\/s\/([a-z0-9]+)(?:\/(\d+))?/);
+  homeView.classList.add('hidden');
+  ovView.classList.add('hidden');
+  document.getElementById('viewer').classList.add('hidden');
+  document.getElementById('filters').classList.remove('hidden');
+  document.body.classList.remove('viewer');
+
+  if(sv){
+    document.getElementById('viewer').classList.remove('hidden');
+    document.getElementById('filters').classList.add('hidden');
+    document.body.classList.add('viewer');
+    const id = sv[1], idx = sv[2] ? parseInt(sv[2],10) : 0;
+    curS = byId[id] || S[0];
+    curI = Math.max(0, Math.min(curS.items.length-1, idx));
+    preloadSeries(curS);
+    renderSlide(false);
+    window.scrollTo(0,0);
+  } else if(h.startsWith('#/overview')){
+    lastRoute = '#/overview';
+    modeBtn.textContent = 'Серии';
+    ovView.classList.remove('hidden');
+    ovView.classList.add('fade');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>ovView.classList.remove('fade')));
+    applyFilters();
+  } else {
+    lastRoute = '#/';
+    modeBtn.textContent = 'Обзор';
+    homeView.classList.remove('hidden');
+    homeView.classList.add('fade');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>homeView.classList.remove('fade')));
+    applyFilters();
+  }
+  if(document.body.classList.contains('viewer')){
+    modeBtn.textContent = 'Серии';
+  }
+  updateHashFlags();
+}
+// ---------- about panel ----------
+const panel = document.getElementById('panel');
+function setAbout(open){
+  panel.classList.toggle('open', open);
+  panel.setAttribute('aria-hidden', String(!open));
+}
+document.getElementById('nameBtn').addEventListener('click',()=>setAbout(true));
+document.getElementById('panelClose').addEventListener('click',()=>setAbout(false));
+
+window.addEventListener('hashchange',()=>{ if(location.hash!=='#/about') setAbout(false); route(); });
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(panel.classList.contains('open')) setAbout(false);
+    else if(!document.getElementById('viewer').classList.contains('hidden')) location.hash = lastRoute || '#/';
+  }
+  if(!document.getElementById('viewer').classList.contains('hidden')){
+    if(e.key==='ArrowRight') step(1);
+    if(e.key==='ArrowLeft') step(-1);
+  }
+});
+
+// ---------- custom cursor ----------
+const cur = document.getElementById('cursor');
+let mx = -100, my = -100, cx = mx, cy = my;
+window.addEventListener('mousemove',e=>{ mx = e.clientX; my = e.clientY; });
+(function loop(){
+  cx += (mx-cx)*.32; cy += (my-cy)*.32;
+  cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+  requestAnimationFrame(loop);
+})();
+document.addEventListener('mousemove',e=>{
+  if(isTouch()) return;
+  const inView = !document.getElementById('viewer').classList.contains('hidden');
+  const z = e.target.closest('.zones [data-dir]');
+  if(inView && z){ cur.classList.add('arr'); cur.querySelector('svg').classList.toggle('flip', z.dataset.dir==='1'); }
+  else cur.classList.remove('arr');
+});
+
+// ---------- boot ----------
+buildHome();
+buildOverview();
+bindVideoThumbs(homeView);
+bindVideoThumbs(ovView);
+applyFilters();
+route();
+</script>
+</body>
+</html>

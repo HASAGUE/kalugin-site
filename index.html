@@ -218,7 +218,7 @@ body.viewer #filters{visibility:hidden}
         <li>— <a href="#/s/ng/0" data-series-link>НГ</a> (14)</li>
         <li>— <a href="#/s/barw/0" data-series-link>Bar Woman</a> (15)</li>
         <li>— <a href="#/s/drink/0" data-series-link>Drink Monsters</a> (9)</li>
-        <li>— <a href="#/s/kaluga/0" data-series-link>Kaluga</a> (9)</li>
+        <li>— <a href="#/s/kaluga/0" data-series-link>Kaluga</a> (8)</li>
         <li>— <a href="#/s/films/0" data-series-link>Фильмы</a> (15 видео)</li>
       </ul>
     </div>
@@ -324,7 +324,7 @@ const S = [
   {id:'drink', title:'Drink Monsters', tag:'c', items:[
     {src:'shots/drink1.jpg'},{src:'shots/drink2.jpg'},{src:'shots/drink3.jpg'},{src:'shots/drink4.jpg'},{src:'shots/drink5.jpg'},{src:'shots/drink6.jpg'},{src:'shots/drink7.jpg'},{src:'shots/drink8.jpg'},{src:'shots/drink9.jpg'}]},
   {id:'kaluga', title:'Kaluga', tag:'c', items:[
-    {src:'shots/kaluga1.jpg'},{src:'shots/kaluga2.jpg'},{src:'shots/kaluga3.jpg'},{src:'shots/kaluga4.jpg'},{src:'shots/kaluga5.jpg'},{src:'shots/kaluga6.jpg'},{src:'shots/kaluga7.jpg'},{src:'shots/kaluga8.jpg'},{src:'shots/kaluga9.jpg'}]},
+    {src:'shots/kaluga2.jpg'},{src:'shots/kaluga3.jpg'},{src:'shots/kaluga4.jpg'},{src:'shots/kaluga5.jpg'},{src:'shots/kaluga6.jpg'},{src:'shots/kaluga7.jpg'},{src:'shots/kaluga8.jpg'},{src:'shots/kaluga9.jpg'}]},
   {id:'films', title:'Фильмы', tag:'v', items:Array.from({length:15},(_,i)=>({
     poster:'films/v'+String(i+1).padStart(2,'0')+'.jpg',
     video:'films/v'+String(i+1).padStart(2,'0')+'.mp4',
@@ -366,7 +366,7 @@ function makeThumb(si, ii, wcls){
 const homeView = document.getElementById('homeView');
 const ovView = document.getElementById('ovView');
 
-const NOTE = {tsvet:'4 кадра · цвет', father:'6 кадров · ч/б', santa:'5 кадров · ч/б', otpusk:'6 кадров · ч/б', sofya:'5 кадров · цвет', elena:'5 кадров · ч/б', ivan:'11 кадров · цвет', muzey:'11 кадров · ч/б', marafon:'4 кадра · цвет', ksenia:'5 кадров · цвет', father2:'11 кадров · ч/б', zavod:'10 кадров · цвет', belaya:'10 кадров · цвет', progulka:'10 кадров · цвет', zazhig:'10 кадров · цвет', zvd:'10 кадров · цвет', fudzh:'10 кадров · цвет', tsvetok:'10 кадров · цвет', helen2:'10 кадров · цвет', evolya:'10 кадров · цвет', ksu:'10 кадров · цвет', kresc:'10 кадров · цвет', kosvik:'10 кадров · цвет', ng:'14 кадров · цвет', barw:'15 кадров · цвет', drink:'9 кадров · цвет', kaluga:'9 кадров · цвет', films:'15 клипов · видео'};
+const NOTE = {tsvet:'4 кадра · цвет', father:'6 кадров · ч/б', santa:'5 кадров · ч/б', otpusk:'6 кадров · ч/б', sofya:'5 кадров · цвет', elena:'5 кадров · ч/б', ivan:'11 кадров · цвет', muzey:'11 кадров · ч/б', marafon:'4 кадра · цвет', ksenia:'5 кадров · цвет', father2:'11 кадров · ч/б', zavod:'10 кадров · цвет', belaya:'10 кадров · цвет', progulka:'10 кадров · цвет', zazhig:'10 кадров · цвет', zvd:'10 кадров · цвет', fudzh:'10 кадров · цвет', tsvetok:'10 кадров · цвет', helen2:'10 кадров · цвет', evolya:'10 кадров · цвет', ksu:'10 кадров · цвет', kresc:'10 кадров · цвет', kosvik:'10 кадров · цвет', ng:'14 кадров · цвет', barw:'15 кадров · цвет', drink:'9 кадров · цвет', kaluga:'8 кадров · цвет', films:'15 клипов · видео'};
 const COVER = {tsvet:'w25', father:'w22', santa:'w35', otpusk:'w24', sofya:'w26', elena:'w22', ivan:'w28', muzey:'w24', marafon:'w26', ksenia:'w22', father2:'w24', zavod:'w16', belaya:'w20', progulka:'w22', zazhig:'w25', zvd:'w16', fudzh:'w20', tsvetok:'w22', helen2:'w25', evolya:'w35', ksu:'w16', kresc:'w20', kosvik:'w22', ng:'w25', barw:'w22', drink:'w20', kaluga:'w22', films:'w20'};
 const COVER_IMG = {tsvet:'shots/ilya1.jpg', father:'shots/father4.jpg', santa:'shots/santa1.jpg', otpusk:'shots/otp4.jpg', sofya:'shots/sof4.jpg', elena:'shots/ele2.jpg', ivan:'shots/iva4.jpg', muzey:'shots/muz9.jpg', marafon:'shots/mar2.jpg', ksenia:'shots/kse1.jpg', father2:'shots/ftm2.jpg', zavod:'shots/zavod5.jpg', belaya:'shots/belaya5.jpg', progulka:'shots/progulka5.jpg', zazhig:'shots/zazhig5.jpg', zvd:'shots/zvd5.jpg', fudzh:'shots/fudzh5.jpg', tsvetok:'shots/tsvetok5.jpg', helen2:'shots/helen25.jpg', evolya:'shots/evolya5.jpg', ksu:'shots/ksu5.jpg', kresc:'shots/kresc5.jpg', kosvik:'shots/kosvik5.jpg', ng:'shots/ng5.jpg', barw:'shots/barw5.jpg', drink:'shots/drink5.jpg', kaluga:'shots/kaluga5.jpg'};
 function buildHome(){
